@@ -66,10 +66,6 @@ Os diagramas e as anotações registram o raciocínio usado durante a construç�
 
 [Visualizar Fase 2](https://andrehlb.github.io/andrehlb-to-do-list/docs/viewer.html?fase=2)
 
-Os arquivos `.excalidraw` podem ser abertos no [Excalidraw](https://excalidraw.com/) para visualizar os diagramas originais.
-
-Também é possível visualizá-los diretamente no VS Code instalando a extensão [Excalidraw Editor](https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor) (ID: `pomdtr.excalidraw-editor`).
-
 ## Estado do desenvolvimento
 
 A aplicação está sendo construída progressivamente. As imagens mostram os modelos e as referências visuais; não representam, necessariamente, funcionalidades concluídas.
