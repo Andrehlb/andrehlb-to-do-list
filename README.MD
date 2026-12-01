@@ -60,11 +60,11 @@ Os diagramas e as anotações registram o raciocínio usado durante a construç�
 
 **Fase 1 - Estruturação inicial**
 
-[Visualizar Fase 1 no Excalidraw](https://excalidraw.com/#url=https://raw.githubusercontent.com/Andrehlb/andrehlb-to-do-list/main/docs/development-notes/ToDoList-SetUp-fase1-30-11-2026.excalidraw)
+[Visualizar Fase 1](https://andrehlb.github.io/andrehlb-to-do-list/docs/viewer.html?fase=1)
 
 **Fase 2 - Primeira renderização**
 
-[Visualizar Fase 2 no Excalidraw](https://excalidraw.com/#url=https://raw.githubusercontent.com/Andrehlb/andrehlb-to-do-list/main/docs/development-notes/fase2-1a_renderizacao-30-11-2026.excalidraw)
+[Visualizar Fase 2](https://andrehlb.github.io/andrehlb-to-do-list/docs/viewer.html?fase=2)
 
 Os arquivos `.excalidraw` podem ser abertos no [Excalidraw](https://excalidraw.com/) para visualizar os diagramas originais.
 
