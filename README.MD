@@ -60,11 +60,11 @@ Os diagramas e as anotações registram o raciocínio usado durante a construç�
 
 **Fase 1 - Estruturação inicial**
 
-[Visualizar Fase 1](https://andrehlb.github.io/andrehlb-to-do-list/docs/viewer.html?fase=1)
+[Visualizar Fase 1](https://andrehlb.github.io/andrehlb-to-do-list/docs/fase1.html)
 
 **Fase 2 - Primeira renderização**
 
-[Visualizar Fase 2](https://andrehlb.github.io/andrehlb-to-do-list/docs/viewer.html?fase=2)
+[Visualizar Fase 2](https://andrehlb.github.io/andrehlb-to-do-list/docs/fase2.html)
 
 ## Estado do desenvolvimento
 
