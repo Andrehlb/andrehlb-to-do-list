@@ -1,0 +1,31 @@
+:root {
+    --color-background: #101722;
+    --color-surface: #192331;
+    --color-primary: #e5c58a;
+    --color-text: #f1f5f9;
+    --color-text-secondary: #c5ccde;
+    --color-border: #334155;
+
+    --font-family: system-ui, sans-serif;
+
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 24px;
+
+    --border-radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    line-height: 1.6;
+}
