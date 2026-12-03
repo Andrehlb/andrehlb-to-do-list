@@ -2,7 +2,9 @@
 
 **Status: Em desenvolvimento**
 
-Aplicação web independente para gerenciamento de tarefas, desenvolvida com HTML5, CSS3 e JavaScript puro.
+Aplicação web para gerenciamento de tarefas, desenvolvida com HTML5, CSS3 e JavaScript puro.
+
+🌐 **Demonstração online:** [Andrehlb To-Do List](https://andrehlb.github.io/andrehlb-to-do-list/)
 
 O projeto combina organização pessoal com três experiências visuais distintas, preservando acessibilidade, responsividade e uma arquitetura de código organizada.
 
