@@ -1,0 +1,2177 @@
+/* CELESTIAL BALANCE - ESTILOS COMUNS AOS MODOS CLARO E ESCURO.
+   Todos os posicionamentos, cores de texto, botões e layouts são idênticos. */
+
+/* =========================
+   CENÁRIO CENTRAL - imagens do Sol, da Lua e do diagrama
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light) .layout-center {
+    display: block;
+    min-height: var(--celestial-height);
+    background-color: transparent;
+    /* Posição do Sol e da Lua: x move na horizontal; y move na vertical. */
+    --sol-lua-x: 0px;
+    --sol-lua-y: -40px;
+    --sol-lua-size: 72% auto;
+    /* Posição e tamanho do diagrama dourado, independentes do Sol e da Lua. */
+    --astral-x: 20px;
+    --astral-y: -30px;
+    --astral-size: 100% auto;
+    /* As duas imagens são sobrepostas; a primeira fica à frente da segunda. */
+    background-image:
+        url("../../../assets/themes/celestial/dark/celestial-sun-moon-dark.png"),
+        url("../../../assets/themes/celestial/dark/Diagrama Orbital Celestial Dourado sem Sol Inferior.png");
+    background-repeat: no-repeat, no-repeat;
+    background-size: var(--sol-lua-size), var(--astral-size);
+    background-position:
+        calc(50% + var(--sol-lua-x)) calc(50% + var(--sol-lua-y)),
+        calc(50% + var(--astral-x)) calc(50% + var(--astral-y));
+}
+
+/* =========================
+   DISTRIBUIÇÃO DAS COLUNAS EM TELAS GRANDES
+   ========================= */
+@media (min-width: 1200px) and (orientation: landscape) {
+    body.preview-celestial:is(.preview-dark, .preview-light) .app-layout {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        /* Proporções das colunas esquerda, central e direita. */
+        grid-template-columns:
+            minmax(0, 22fr)
+            minmax(0, 52fr)
+            minmax(0, 24fr);
+        gap: 3px;
+        --celestial-height: max(0px, calc(100svh - 90px));
+    }
+    body.preview-celestial:is(.preview-dark, .preview-light) .layout-center {
+        /* Estende a área onde o desenho pode aparecer, acima dos cards. */
+        margin-top: -68px;
+        border-top: 128px solid transparent;
+
+        /* Mantém a posição do desenho e permite pintá-lo na borda transparente. */
+        background-origin: padding-box;
+        background-clip: border-box;
+    }
+}
+/* =========================
+   COLUNAS LATERAIS - espaço do formulário e dos painéis
+   ========================= */
+/* Alterar deslocamento vertical de toda a coluna da esquerda */
+body.preview-celestial:is(.preview-dark, .preview-light) .layout-left {
+    min-height: var(--celestial-height);
+    max-width: none;
+    margin: 0;
+    position: relative;
+    top: 20px; /* positivo desce; negativo sobe */
+    padding: 5px;
+}
+
+/* Empilha os painéis/cards da direita com uma separação de 16px entre eles. */
+/* Controla o posicionamento geral da coluna */
+body.preview-celestial:is(.preview-dark, .preview-light) .layout-right {
+    min-height: var(--celestial-height);
+    max-width: none;
+    margin: 0;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    /* Mover a coluna inteira
+    para cima ou baixo */
+    position: relative;
+    top: 20px; /* positivo = baixo; negativo = cima */
+}
+
+/* =========================
+   ALTURA DAS COLUNAS - formulário, Guia das Energias e lista em telas grandes
+   ========================= */
+@media (min-width: 1200px) and (orientation: landscape) {
+    body.preview-celestial:is(.preview-dark, .preview-light) .layout-left {
+        height: calc(100svh - 110px);
+        min-height: 0;
+        display: grid;
+        /* Deixa Nova Tarefa ocupar o espaço principal e o Guia ficar compacto embaixo. */
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 14px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light) .layout-right {
+        height: calc(100svh - 110px);
+        min-height: 0;
+        box-sizing: border-box;
+    }
+
+    /* Faz o painel da lista crescer e ocupar todo o espaço
+    vazio da coluna da direita. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-right
+        > section[aria-labelledby="task-list-heading"] {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    /* A lista pode rolar por dentro do painel quando há muitas tarefas. */
+    body.preview-celestial:is(.preview-dark, .preview-light) #tasks-list {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+}
+
+/* Faixa reservada ao aviso do seletor de temas. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    > .construction-slot[data-feature="theme-selector"] {
+    position: absolute;
+    top: 0;
+    z-index: 20;
+    width: 33.3333%;
+    height: 22px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 4px 8px;
+    left: 33.3333%;
+    font-size: 10px;
+    line-height: 14px;
+    white-space: nowrap;
+    color: #b9c9f5;
+    background: rgba(7, 14, 39, 0.9);
+    border: 1px dashed rgba(130, 155, 235, 0.35);
+    border-radius: 0;
+}
+
+/* Faixa reservada ao aviso do seletor de idioma. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    > .construction-slot[data-feature="language-selector"] {
+    position: absolute;
+    top: 0;
+    z-index: 20;
+    width: 33.3333%;
+    height: 22px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 4px 8px;
+    left: 66.6666%;
+    font-size: 10px;
+    line-height: 14px;
+    white-space: nowrap;
+    color: #b9c9f5;
+    background: rgba(7, 14, 39, 0.9);
+    border: 1px dashed rgba(130, 155, 235, 0.35);
+    border-radius: 0;
+}
+
+/* =========================
+   COMPOSIÇÃO DAS IMAGENS DO CENÁRIO
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-scene__composition {
+    aspect-ratio: 1448 / 1086;
+    width: 100%;
+    background-image:
+        url("../../../assets/themes/celestial/dark/celestial-sun-moon-dark.png"),
+        url("../../../assets/themes/celestial/dark/Diagrama Orbital Celestial Dourado sem Sol Inferior.png");
+    background-size:
+        72% auto,
+        100% 100%;
+    background-position:
+        calc(50% + 20px) calc(50% + 50px),
+        calc(50% + 50px) calc(50% + -80px);
+    background-repeat: no-repeat;
+}
+
+/* Mantém a página sem rolagem externa em telas horizontais com pelo menos 1200px de largura. */
+@media (min-width: 1200px) and (orientation: landscape) {
+    body.preview-celestial:is(.preview-dark, .preview-light) {
+        height: 100svh;
+        min-height: 0;
+        /* Em telas grandes, mantém a página na altura da janela e impede rolagem externa. */
+        overflow: hidden;
+    }
+}
+/* =========================
+   PAINÉIS - bordas, espaços e sombras
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light) .task-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px;
+
+    border: 1px solid rgba(220, 189, 137, 0.4);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0),
+        0 18px 42px rgba(0, 3, 22, 0.4);
+}
+
+/* Dimensões, bordas e sombras dos painéis da coluna direita. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .layout-right
+    > section {
+    max-width: none;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0),
+        0 18px 42px rgba(0, 3, 22, 0.4);
+    border: 1px solid rgba(220, 189, 137, 0.4);
+    border-radius: 18px;
+}
+
+/* =========================
+   TÍTULOS E RÓTULOS DO FORMULÁRIO
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light) .task-card-header h2 {
+    font-size: 22px;
+    line-height: 1.4;
+    font-family: Georgia, serif;
+    font-weight: 600;
+    color: #ffe0a0;
+}
+
+/* Nome exibido acima de cada campo do formulário. */
+body.preview-celestial:is(.preview-dark, .preview-light) .form-field label {
+    font-size: 13px;
+    color: #f3d9ad;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Título que identifica as opções de energia Solar e Lunar. */
+body.preview-celestial:is(.preview-dark, .preview-light) .energy-toggle legend {
+    font-size: 13px;
+    color: #f3d9ad;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* =========================
+   GUIA DAS ENERGIAS - símbolos e textos explicativos
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light) .energy-guide {
+    margin-top: 8px;
+    padding: 20px;
+
+    border: 1px solid rgba(220, 189, 137, 0.4);
+    border-radius: 18px;
+    box-shadow: 0 18px 42px rgba(0, 3, 22, 0.4);
+}
+
+/* Título do Guia das Energias. */
+body.preview-celestial:is(.preview-dark, .preview-light) .energy-guide h2 {
+    margin: 0 0 18px;
+    font-size: 18px;
+    color: #f3d9ad;
+    font-family: Georgia, serif;
+}
+
+/* Nome e significado de cada tipo de energia. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .energy-guide__item
+    h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: #fff0d0;
+}
+
+/* Organiza o símbolo da energia ao lado do texto explicativo. */
+body.preview-celestial:is(.preview-dark, .preview-light) .energy-guide__item {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* Tamanho dos símbolos Solar e Lunar; scale amplia apenas sua aparência. */
+body.preview-celestial:is(.preview-dark, .preview-light) .energy-guide__icon {
+    width: 92px;
+    height: 92px;
+    object-fit: contain;
+    flex-shrink: 0;
+    transform: scale(1.3);
+}
+
+/* =========================
+   LISTA DE TAREFAS - cabeçalho, pesquisa e filtros
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light) .task-list-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #ffe0a0;
+    font-family: Georgia, serif;
+    font-weight: 600;
+}
+
+/* Aparência e dimensões do botão que representa a pesquisa. */
+body.preview-celestial:is(.preview-dark, .preview-light) .task-search-toggle {
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    cursor: pointer;
+    place-items: center;
+    border: 1px solid rgba(220, 189, 137, 0.4);
+    border-radius: 10px;
+    background: transparent;
+    color: #c7c9eb;
+}
+
+/* Estilo compartilhado dos títulos dos painéis da direita. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .layout-right
+    > section
+    h2 {
+    margin: 0;
+    font-size: 19px;
+    font-family: Georgia, serif;
+    color: #ffe0a0;
+}
+
+/* Alinha o título da lista e o botão de pesquisa na mesma linha. */
+body.preview-celestial:is(.preview-dark, .preview-light) .task-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* Coloca o contador de tarefas e a lixeira lado a lado no topo da lista. */
+body.preview-celestial:is(.preview-dark, .preview-light) .task-list-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Deixa o texto do contador em uma única linha. */
+body.preview-celestial:is(.preview-dark, .preview-light) .task-list-count {
+    white-space: nowrap;
+    font-size: 12px;
+    color: #c7c9eb;
+}
+
+/* Tira o botão cinza padrão e aplica a cor dourada na lixeira. */
+body.preview-celestial:is(.preview-dark, .preview-light) .delete-all-tasks {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    box-shadow: none;
+    color: #d4ae65;
+    cursor: pointer;
+}
+
+/* Muda a cor da lixeira para vermelho suave ao passar o mouse. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .delete-all-tasks:hover {
+    color: #ff858c;
+}
+
+/* Desenha a lixeira vazada e só com traços finos. */
+body.preview-celestial:is(.preview-dark, .preview-light) .delete-all-tasks svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Espaço abaixo da área de pesquisa. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .task-search-container {
+    margin-bottom: 14px;
+}
+
+/* Oculta a área de pesquisa quando o HTML contém o atributo hidden. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .task-search-container[hidden] {
+    display: none;
+}
+
+/* Texto que identifica o campo de pesquisa. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .task-search-container
+    label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #c7c9eb;
+}
+
+/* Fundo, borda e espaçamento do campo onde se digita a pesquisa. */
+body.preview-celestial:is(.preview-dark, .preview-light) #task-search-input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #49567f;
+    border-radius: 9px;
+    background: #121b38;
+    color: #ffffff;
+    font: inherit;
+}
+
+/* Distribui os quatro filtros em colunas de mesma largura. */
+body.preview-celestial:is(.preview-dark, .preview-light) .task-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+/* Aparência dos botões de filtro. */
+body.preview-celestial:is(.preview-dark, .preview-light) .task-filters button {
+    min-width: 0;
+    padding: 10px 3px;
+    font-size: 11px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #222b4d;
+    color: #c7c9eb;
+}
+
+/* Aparência de um filtro desabilitado; a desativação vem do atributo HTML disabled. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .task-filters
+    button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+/* =========================
+   APRESENTAÇÃO DOS ITENS DA LISTA
+   ========================= */
+/* Remove os marcadores e espaços padrão da lista HTML. */
+body.preview-celestial:is(.preview-dark, .preview-light) #tasks-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Espaço interno e separação dos cartões criados na lista. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    #tasks-list
+    > .task-card {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+}
+
+/* Espaço abaixo do título de cada tarefa. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    #tasks-list
+    > .task-card
+    > h3 {
+    margin: 0 0 4px;
+}
+
+/* Espaço entre as informações textuais da tarefa. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    #tasks-list
+    > .task-card
+    > p {
+    margin: 4px 0;
+}
+
+/* =========================
+   FORMATO VISUAL DOS CARTÕES CELESTIAIS
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light) .celestial-task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(170, 180, 220, 0.15);
+}
+
+/* Pequeno círculo que indica a prioridade; as variações de cor aparecem mais adiante. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__priority {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffbd5b;
+}
+
+/* Área reservada ao símbolo da tarefa. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__symbol {
+    width: 30px;
+    flex-shrink: 0;
+    font-size: 25px;
+    text-align: center;
+}
+
+/* O texto ocupa o espaço restante entre símbolo e ações. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Título da tarefa; palavras compridas podem quebrar para caber no cartão. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__title {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    color: #fff6ec;
+    font-weight: 600;
+}
+
+/* Texto da data associada à tarefa. */
+body.preview-celestial:is(.preview-dark, .preview-light) .celestial-task__date {
+    display: block;
+    font-size: 11px;
+    color: #aeb7d9;
+}
+
+/* Texto que informa a situação da tarefa. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__status {
+    display: block;
+    font-size: 11px;
+    color: #ffc56e;
+}
+
+/* Agrupa os controles de ação lado a lado. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+}
+
+/* Dimensões e aparência dos botões de ação da tarefa. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__actions
+    button {
+    display: grid;
+    width: 29px;
+    height: 32px;
+    padding: 0;
+    font-size: 19px;
+    cursor: pointer;
+    place-items: center;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #c0c5ec;
+}
+
+/* =========================
+   RESUMO VISUAL - indicadores, anel de equilíbrio e frase do ciclo
+   ========================= */
+/* Mantém o card Resumo do Ciclo oculto no Orbit e na Ilha. */
+.celestial-cycle-card {
+    display: none;
+}
+
+/* No Celestial Balance, oculta só visualmente o título e o resumo antigos,
+   mantendo acessíveis para leitores de tela. */
+body.preview-celestial:is(.preview-dark, .preview-light) #progress-heading,
+body.preview-celestial:is(.preview-dark, .preview-light) #tasks-summary {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Exibe o card Resumo do Ciclo somente no Celestial Balance. */
+body.preview-celestial:is(.preview-dark, .preview-light) .celestial-cycle-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Topo do card com o íconezinho de barras e o título Resumo do Ciclo. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-cycle-card__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-cycle-card__header-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-cycle-card__header-icon
+    rect {
+    fill: #d7b272;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-cycle-card__header-icon
+    path {
+    fill: none;
+    stroke: #ffe0a0;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-cycle-card__title {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffe0a0;
+    line-height: 1.2;
+}
+
+/* Grade dos 3 indicadores e do anel circular de equilíbrio. */
+body.preview-celestial:is(.preview-dark, .preview-light) .cycle-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 76px;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+/* Organiza cada indicador numérico com ícone, número e legenda. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__metric {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0 4px;
+    text-align: center;
+    border-right: 1px solid rgba(220, 189, 137, 0.22);
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__metric--completed {
+    border-right: none;
+}
+
+/* Ícone redondo no topo de cada indicador. */
+body.preview-celestial:is(.preview-dark, .preview-light) .cycle-summary__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-bottom: 2px;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__icon
+    svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__metric--total
+    .cycle-summary__icon
+    svg {
+    stroke: #f6bd60;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__metric--total
+    .cycle-summary__icon
+    circle {
+    fill: #f6bd60;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__metric--pending
+    .cycle-summary__icon
+    circle {
+    fill: #f4b956;
+    stroke: none;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__metric--pending
+    .cycle-summary__icon
+    path {
+    stroke: #111a36;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__metric--completed
+    .cycle-summary__icon
+    circle {
+    fill: #78a9ff;
+    stroke: none;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__metric--completed
+    .cycle-summary__icon
+    path {
+    stroke: #ffffff;
+}
+
+/* Número em destaque no indicador. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__metric
+    strong {
+    display: block;
+    font:
+        600 20px / 1.1 Georgia,
+        serif;
+    color: #fff6ec;
+}
+
+/* Legenda que explica o número do indicador. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__metric
+    span {
+    font-size: 10px;
+    color: #b8bfdd;
+}
+
+/* Agrupa o anel de porcentagem e a palavra Equilíbrio embaixo. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__ring-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Círculo visual de progresso; --progress define o trecho preenchido. */
+body.preview-celestial:is(.preview-dark, .preview-light) .cycle-summary__ring {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    --progress: 0%;
+    border-radius: 50%;
+    background:
+        radial-gradient(closest-side, #111a36 76%, transparent 79%),
+        conic-gradient(
+            #8c89ff 0%,
+            #6ba8ff calc(var(--progress) * 0.65),
+            #f8be68 var(--progress),
+            rgba(220, 189, 137, 0.2) var(--progress)
+        );
+}
+
+/* Tamanho do percentual mostrado dentro do círculo. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__ring
+    strong {
+    font:
+        600 14px / 1 Georgia,
+        serif;
+    color: #fff6ec;
+}
+
+/* Palavra Equilíbrio abaixo do anel circular. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .cycle-summary__ring-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #f3d9ad;
+}
+
+/* Faixa com borda suave e frase inspiradora no rodapé do card. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-cycle-card__quote {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid rgba(220, 189, 137, 0.32);
+    border-radius: 16px;
+    background: rgba(255, 240, 210, 0.05);
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-cycle-card__quote
+    p {
+    margin: 0;
+    flex: 1;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 11px;
+    line-height: 1.35;
+    color: #f3dfc0;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-cycle-card__ornament {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    fill: #e8c07a;
+    opacity: 0.85;
+}
+
+/* =========================
+   CELULARES ESTREITOS - espaços e posição do resumo
+   ========================= */
+@media (max-width: 420px) {
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-right
+        > section {
+        padding: 14px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light) .celestial-task {
+        gap: 6px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-task__actions
+        button {
+        width: 26px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light) .cycle-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .cycle-summary__ring,
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .cycle-summary__ring-wrap {
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+}
+/* =========================
+   CONTROLE VISUAL DE CONCLUSÃO
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__complete {
+    display: grid;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #bfc5ed;
+}
+
+/* Compacta o formulário e o Guia das Energias em telas horizontais com pelo menos 1200px de largura. */
+@media (min-width: 1200px) and (orientation: landscape) {
+    /* Ajustes do painel do formulário para telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .task-card {
+        height: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+        box-sizing: border-box;
+        border-radius: 22px;
+        overflow-y: auto;
+
+        border: 1px solid rgba(214, 184, 120, 0.38);
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.35),
+            inset 0 0 0 1px rgba(255, 224, 160, 0.05);
+    }
+
+    /* Mantém o card Resumo do Ciclo compacto na base para caber junto com Minhas Tarefas. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-right
+        > section[aria-labelledby="progress-heading"] {
+        flex: 0 0 auto;
+        padding: 14px 16px;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    /* Oculta o texto exclusivo de Orbit & Gravity neste tema. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .orbit-description {
+        display: none;
+    }
+
+    /* Oculta o título de Orbit & Gravity. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .heading-orbit {
+        display: none;
+    }
+
+    /* Oculta o título de Sinking Island. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .heading-island {
+        display: none;
+    }
+
+    /* Oculta os espaços de cenário que pertencem aos outros temas. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .scene-slot:not([data-for="celestial"]) {
+        display: none;
+    }
+
+    /* Espaço abaixo do cabeçalho do formulário em telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .task-card-header {
+        margin-bottom: 2px;
+    }
+
+    /* Título compacto do formulário em telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .task-card-header
+        h2 {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.1;
+        font-weight: 700;
+        color: #f4ddb0;
+    }
+
+    /* Empilha os campos e o botão distribuindo melhor a altura do card Nova Tarefa. */
+    body.preview-celestial:is(.preview-dark, .preview-light) #task-form {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    /* Agrupa o nome do campo e seu controle com pouco espaço entre eles. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .form-field {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    /* Tamanho compacto dos nomes dos campos em telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .form-field
+        label {
+        font-size: 12px;
+        line-height: 1.15;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Tamanho compacto do título das opções de energia. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .energy-toggle
+        legend {
+        font-size: 12px;
+        line-height: 1.15;
+        margin: 0 0 4px;
+        padding: 0;
+    }
+
+    /* Altura e espaçamento do campo Nome da tarefa. */
+    body.preview-celestial:is(.preview-dark, .preview-light) #task-title {
+        width: 100%;
+        height: 34px;
+        padding: 4px 10px;
+        font-size: 12.5px;
+        box-sizing: border-box;
+    }
+
+    /* Largura e altura do campo Prioridade. */
+    body.preview-celestial:is(.preview-dark, .preview-light) #task-priority {
+        width: 75%;
+        height: 34px;
+        padding: 4px 10px;
+        font-size: 12.5px;
+        box-sizing: border-box;
+        min-height: 0;
+    }
+
+    /* Altura e espaçamento do campo Prazo. */
+    body.preview-celestial:is(.preview-dark, .preview-light) #task-due-date {
+        width: 100%;
+        height: 34px;
+        padding: 4px 10px;
+        font-size: 12.5px;
+        box-sizing: border-box;
+        min-height: 0;
+    }
+
+    /* Altura do campo de descrição; resize impede redimensioná-lo pelo canto. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        #task-description {
+        height: 52px;
+        min-height: 44px;
+        padding: 6px 10px;
+        font-size: 12px;
+        line-height: 1.25;
+        resize: none;
+        box-sizing: border-box;
+    }
+
+    /* Retira bordas e espaços padrão do grupo de opções de energia. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .energy-toggle {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    /* Coloca Solar e Lunar lado a lado, com a mesma largura. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .energy-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    /* Área clicável de cada opção de energia. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .energy-option {
+        position: relative;
+        cursor: pointer;
+    }
+
+    /* Oculta visualmente o botão de opção; o rótulo continua representando a escolha. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .energy-option
+        input[type="radio"] {
+        position: absolute;
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    /* Aparência do controle visível de energia em telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .energy-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 42px;
+        font-size: 13px;
+        border-radius: 14px;
+        font-weight: 600;
+        background: rgba(22, 31, 70, 0.95);
+        border: 1px solid rgba(116, 128, 188, 0.42);
+        color: #d9d9f5;
+    }
+
+    /* Mantém o Guia das Energias compacto, sem esticar com espaços vazios. */
+    body.preview-celestial:is(.preview-dark, .preview-light) .energy-guide {
+        height: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 10px 14px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 6px;
+        transform: none;
+    }
+
+    /* Reduz o título do guia e o espaço abaixo dele na composição para telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light) .energy-guide h2 {
+        margin: 0 0 2px;
+        font-size: 15px;
+        line-height: 1.15;
+    }
+
+    /* Versão compacta da organização do símbolo e do texto em telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__item {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr);
+        align-items: center;
+        column-gap: 8px;
+        min-height: 0;
+        margin-bottom: 0;
+    }
+
+    /* Símbolos do guia com tamanho e margens ajustados para telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__icon {
+        width: 44px;
+        height: 44px;
+        margin: -4px 0;
+        object-fit: contain;
+        flex-shrink: 0;
+        transform: scale(1.15);
+        pointer-events: none;
+    }
+
+    /* Compacta os nomes das energias e o espaço abaixo deles em telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__item
+        h3 {
+        margin: 0 0 2px;
+        font-size: 12.5px;
+        line-height: 1.15;
+    }
+
+    /* Texto explicativo de cada energia em telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__item
+        p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.2;
+        color: #b5bad3;
+    }
+
+    /* Separação entre a explicação das energias e a legenda das prioridades. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__priorities {
+        margin-top: 4px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(170, 180, 220, 0.15);
+    }
+
+    /* Título da legenda de prioridades. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__priorities
+        h3 {
+        margin: 0 0 6px;
+        font-size: 12px;
+        color: #f3d9ad;
+    }
+
+    /* Cada linha explica uma cor de prioridade. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__priorities
+        p {
+        margin: 2px 0;
+        font-size: 11px;
+        line-height: 1.25;
+    }
+}
+/* =========================
+   AVISOS E MENSAGENS NA COLUNA DO FORMULÁRIO
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .layout-left
+    .construction-slot {
+    margin: 0;
+    padding: 1px 5px;
+    font-size: 8.5px;
+    line-height: 1.15;
+    white-space: normal;
+    flex-shrink: 0;
+}
+
+/* Espaçamento compacto do aviso reservado ao cenário Celestial. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .layout-left
+    .scene-slot[data-for="celestial"] {
+    margin: 0;
+    padding: 1px 5px;
+    font-size: 8.5px;
+    line-height: 1.15;
+    white-space: normal;
+    flex-shrink: 0;
+}
+
+/* Espaço reservado às mensagens de sucesso ou erro do cadastro. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .layout-left
+    #form-message {
+    margin: 0;
+    padding: 1px 5px;
+    font-size: 8.5px;
+    line-height: 1.15;
+    white-space: normal;
+    flex-shrink: 0;
+}
+
+/* Dimensões e aparência do botão Adicionar Tarefa na coluna do formulário. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .layout-left
+    .add-task-button {
+    width: 100%;
+    height: 46px;
+    /* Espaço acima do botão: aumentar afasta do campo anterior; diminuir aproxima. */
+    margin-top: 8px;
+    position: static;
+    top: -4px;
+    font-size: 14px;
+    cursor: pointer;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #ffe08b 0%, #f4bb4d 100%);
+    color: #4b2f10;
+    font-weight: 700;
+    box-shadow:
+        0 0 16px rgba(255, 192, 78, 0.35),
+        inset 0 1px 0 rgba(255, 245, 200, 0.35);
+}
+
+/* =========================
+   CORES COMPARTILHADAS PELOS MODOS CLARO E ESCURO
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light) {
+    color-scheme: dark;
+    --page-bg: #070e27;
+    --panel: #111d3bef;
+    --field: #1b284a;
+    --text: #fff6ec;
+    --muted: #b5bad3;
+    --border: #65577d;
+    --accent: #ffd075;
+    --button-text: #513317;
+    --button-bg: linear-gradient(180deg, #ffe79e, #ffbd55);
+}
+
+/* Aparência dos campos de entrada dentro do tema Celestial. */
+body.preview-celestial:is(.preview-dark, .preview-light) .form-field input {
+    background: rgba(17, 28, 59, 0.85);
+    border: 1px solid rgba(212, 186, 142, 0.45);
+    border-radius: 12px;
+    color: #fff6ec;
+}
+
+/* Aparência aplicada aos elementos que usam a classe form-field-textarea. */
+body.preview-celestial:is(.preview-dark, .preview-light) .form-field-textarea {
+    background: rgba(17, 28, 59, 0.85);
+    border: 1px solid rgba(212, 186, 142, 0.45);
+    border-radius: 12px;
+    color: #fff6ec;
+}
+
+/* =========================
+   ESTADOS DOS CONTROLES - foco, seleção e prioridade
+   ========================= */
+/* Contorna o botão de pesquisa com a cor de destaque durante a navegação pelo teclado. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .task-search-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Contorna o filtro em foco para facilitar sua identificação pelo teclado. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .task-filters
+    button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Destaca o filtro que o HTML ou JavaScript marcou como selecionado. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .task-filters
+    button[aria-pressed="true"] {
+    background: linear-gradient(120deg, #5c65e5, #8272ed);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(130, 114, 237, 0.4);
+}
+
+/* Cor da prioridade alta. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__priority--high {
+    background: #ff6060;
+}
+
+/* Cor da prioridade baixa. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__priority--low {
+    background: #6e94ff;
+}
+
+/* Cor usada para indicar atraso. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__status--late {
+    color: #ff7777;
+}
+
+/* Realce do botão de ação quando o ponteiro está sobre ele. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__actions
+    button:hover {
+    background: rgba(130, 114, 237, 0.16);
+}
+
+/* Risca e suaviza o título quando o cartão já está marcado como concluído. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task--done
+    .celestial-task__title {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Contorno que ajuda a identificar o botão selecionado pelo teclado. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .layout-right
+    button:focus-visible {
+    outline: 2px solid #ffd075;
+    outline-offset: 2px;
+}
+
+/* Contorno de foco do campo de pesquisa. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    #task-search-input:focus-visible {
+    outline: 2px solid #ffd075;
+    outline-offset: 2px;
+}
+
+/* Realce do controle de conclusão ao passar o ponteiro. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__complete:hover {
+    color: #ffd075;
+    background: rgba(130, 114, 237, 0.12);
+}
+
+/* Contorno do controle de conclusão ao navegar pelo teclado. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-task__complete:focus-visible {
+    outline: 2px solid #ffd075;
+    outline-offset: 2px;
+}
+
+/* Realça as opções Solar e Lunar selecionadas em telas horizontais a partir de 1200px. */
+@media (min-width: 1200px) and (orientation: landscape) {
+    /* Cores da opção Solar selecionada em telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .energy-option.solar
+        input:checked
+        + .energy-label {
+        background: linear-gradient(
+            90deg,
+            rgba(110, 78, 34, 0.78),
+            rgba(74, 53, 28, 0.78)
+        );
+        border: 1px solid #ffca6b;
+        color: #ffe8b3;
+        box-shadow: 0 0 10px rgba(255, 190, 85, 0.35);
+    }
+
+    /* Cores da opção Lunar selecionada em telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .energy-option.lunar
+        input:checked
+        + .energy-label {
+        background: linear-gradient(
+            90deg,
+            rgba(45, 58, 125, 0.82),
+            rgba(30, 40, 95, 0.82)
+        );
+        border: 1px solid #8294ff;
+        color: #ffffff;
+        box-shadow: 0 0 10px rgba(130, 148, 255, 0.35);
+    }
+}
+
+/* =========================
+   ACABAMENTO DO BOTÃO DE ADICIONAR TAREFA
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .task-card
+    .add-task-button {
+    /* Com position: relative, top negativo sobe o botão e positivo desce, mantendo o espaço original. */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 2rem;
+
+    border: 1px solid #ffe4a0;
+    border-radius: 1rem;
+    background: linear-gradient(180deg, #ffe6a5 0%, #f9c761 55%, #eaaa40 100%);
+    box-shadow:
+        inset 0 1px 5px #fff2c9,
+        0 0 14px rgba(255, 186, 68, 0.55);
+
+    color: #392306;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-shadow: none;
+}
+
+/* Estrela decorativa à direita do botão; não é um controle separado. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .task-card
+    .add-task-button::after {
+    content: "";
+    position: absolute;
+    /* Centraliza apenas a estrela no botão; este top não desloca o botão inteiro. */
+    top: 50%;
+    right: 0.9rem;
+    width: 15px;
+    height: 20px;
+    transform: translateY(-50%);
+    background: #fffdf2;
+    clip-path: polygon(
+        50% 0%,
+        62% 38%,
+        100% 50%,
+        62% 62%,
+        50% 100%,
+        38% 62%,
+        0% 50%,
+        38% 38%
+    );
+    pointer-events: none;
+}
+
+/* =========================================================
+   TOPO DO CELESTIAL BALANCE - MODOS CLARO E ESCURO
+   ========================================================= */
+/* Contêiner principal do cabeçalho que agrupa o emblema, o título, a frase central,
+a rosa dos ventos e as luas. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial {
+    /* Desktop: as duas colunas laterais iguais centralizam a frase. */
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(12px, 2vw, 32px);
+    /* Deixa o fundo geral aparecer por toda a faixa do topo. */
+    background: transparent;
+    /* A faixa pode crescer se o conteúdo precisar de mais altura. */
+    box-sizing: border-box;
+    padding: 0px clamp(20px, 5.5vw, 88px);
+    translate: 0 10px;
+    color: #f7f1e6;
+}
+
+/* */
+/* Centraliza a frase e estabelece a referência de posição do divisor decorativo. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__center {
+    display: grid;
+    justify-items: center;
+    position: relative; /* Aqui, o divisor será posicionado em relação à caixa da frase. */
+    gap: 4px;
+    text-align: center;
+
+    /* Deixa a imagem de fundo aparecer atrás da frase e do divisor. */
+    background: transparent;
+}
+
+/* Alinhamento das imagens e do texto dentro das laterais. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    :is(
+        .celestial-header__brand,
+        .celestial-header__right,
+        .celestial-header__ornaments
+    ) {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: clamp(8px, 1.2vw, 20px);
+}
+
+/* ESQUERDA — Emblema, título e subtítulo. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__emblem {
+    display: block;
+    width: clamp(56px, 6vw, 92px);
+    height: auto;
+    flex: none;
+    /* Primeiro valor move a imagem na horizontal; negativo desloca para a esquerda. */
+    translate: -120px 0;
+}
+
+/* Dimensiona o título principal e o desloca 90px para a esquerda. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__titles
+    h1 {
+    margin: 0;
+    color: inherit;
+    font:
+        600 clamp(1.55rem, 2.65vw, 2.7rem) / 1.04 Georgia,
+        serif;
+    letter-spacing: 0;
+    translate: -90px 0;
+}
+
+/* Apresenta o subtítulo em letras maiúsculas espaçadas e o desloca para a esquerda. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__titles
+    p {
+    margin: 5px 0 0;
+    color: #e6dcca;
+    font:
+        500 clamp(0.58rem, 0.92vw, 0.95rem) / 1.3 system-ui,
+        sans-serif;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    translate: -90px 0;
+}
+
+/* CENTRO — Frase em itálico com o divisor dourado abaixo. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__center {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__motto {
+    position: static;
+    margin: 0;
+    color: inherit;
+    font:
+        italic clamp(1rem, 1.45vw, 1.45rem) / 1.2 Georgia,
+        serif;
+    /* Segundo valor move a frase na vertical; negativo desloca para cima. */
+    translate: 0 -20px;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__divider {
+    /* Coloca o divisor 2px abaixo da frase, sem aumentar a altura do topo. */
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    translate: 0 -20px;
+
+    /* Exibe a faixa central do PNG, onde ficam a estrela e as linhas. */
+    display: block;
+    width: clamp(150px, 15vw, 240px);
+    max-width: 100%;
+    height: clamp(18px, 1.8vw, 28px);
+    object-fit: cover;
+    object-position: center;
+}
+
+/* DIREITA — Rosa dos ventos e luas, seguidas pela engrenagem. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    :is(.celestial-header__right, .celestial-header__ornaments) {
+    justify-content: flex-end;
+}
+
+/* Mantém o grupo de ornamentos no posicionamento normal do cabeçalho. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__ornaments {
+    position: static;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__compass {
+    display: block;
+    width: clamp(38px, 4.6vw, 72px);
+    height: auto;
+    flex: none;
+    /* Valor positivo desloca a rosa dos ventos para a direita. */
+    translate: 120px 0;
+}
+
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__moons {
+    display: block;
+    width: clamp(120px, 16vw, 258px);
+    min-width: 0;
+    height: auto;
+    /* Valor positivo desloca a faixa das luas para a direita. */
+    translate: 200px 0;
+}
+
+/* Círculo ao redor da engrenagem decorativa. */
+body.preview-celestial:is(.preview-dark, .preview-light)
+    .celestial-header--editorial
+    .celestial-header__settings {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #c4b8e04d;
+    border-radius: 50%;
+    background: #101836a6;
+    color: #e6e2f5;
+    font:
+        1.4rem / 1 system-ui,
+        sans-serif;
+}
+
+/* TELAS GRANDES - topo compacto e distância entre marca, frase e ornamentos. */
+@media (min-width: 1200px) and (orientation: landscape) {
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial {
+        /* Distância entre a marca, a frase e os ornamentos. */
+        column-gap: 34px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__brand {
+        /* Aproxima a marca da frase dentro da coluna esquerda. */
+        justify-self: end;
+
+        /* Distância entre o emblema e o título. */
+        gap: 21px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__right {
+        /* Aproxima os ornamentos da frase dentro da coluna direita. */
+        justify-self: start;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__ornaments {
+        /* Distância entre a rosa dos ventos e a faixa das luas. */
+        gap: 13px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__emblem {
+        /* Aproxima a altura do emblema da altura do título com subtítulo. */
+        width: 64px;
+        height: auto;
+    }
+
+    /* Ajusta a rosa dos ventos para 52px de largura na composição para telas grandes. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__compass {
+        width: 52px;
+        height: auto;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__moons {
+        /* As sete luas ficam na faixa central do PNG.
+           Esta proporção recorta a sobra transparente vertical. */
+        width: clamp(160px, 16vw, 258px);
+        height: auto;
+        aspect-ratio: 7 / 1;
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+/* TELAS MÉDIAS — Frase e divisor passam para a segunda linha. */
+@media (max-width: 1050px) {
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding-inline: clamp(16px, 3vw, 32px);
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__center {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+/* CELULAR - posição da área de configurações e dos ornamentos, quando presentes. */
+@media (max-width: 640px) {
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__right {
+        /* Os filhos passam a ser posicionados diretamente na grade do topo. */
+        display: contents;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__settings {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__ornaments {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        justify-content: center;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .celestial-header--editorial
+        .celestial-header__moons {
+        width: clamp(140px, 45vw, 230px);
+    }
+}
+
+/* =========================
+   RESUMO TEXTUAL DE PROGRESSO
+   ========================= */
+body.preview-celestial:is(.preview-dark, .preview-light) #tasks-summary {
+    margin: 8px 0 0;
+    font-size: clamp(0.72rem, 0.85vw, 0.85rem);
+    line-height: 1.35;
+    overflow-wrap: normal;
+}
+
+/* =========================================================
+   CELESTIAL BALANCE - CONTROLES SEPARADOS NO CABEÇALHO
+   Esquerda = Aparência (Sol e Lua) | Direita = Temas (Rosa dos Ventos)
+   ========================================================= */
+
+/* Esconde o ícone do Celestial quando outro tema estiver ativo */
+body:not(.preview-celestial) .celestial-theme-face {
+    display: none;
+}
+
+/* Esconde as imagens decorativas antigas (agora os botões ocupam o lugar delas) */
+body.preview-celestial .celestial-header__emblem,
+body.preview-celestial .celestial-header__compass {
+    display: none;
+}
+
+/* =========================================================
+   1. LADO DIREITO — BOTÃO DE APARÊNCIA AO LADO DA ROSA DOS VENTOS
+   ========================================================= */
+body.preview-celestial .celestial-header__right .appearance-control {
+    position: relative;
+    inset: auto;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    flex-shrink: 0;
+    /* Mesmo deslocamento horizontal da Rosa dos Ventos para ficarem lado a lado. */
+    translate: 120px 0px;
+}
+
+/* Mantém o cabeçalho acima dos cards enquanto o menu de aparência estiver aberto. */
+body.preview-celestial
+    .celestial-header--editorial:has(.appearance-control.is-open) {
+    z-index: 120;
+}
+
+/* Esconde visualmente o texto "Aparência" */
+body.preview-celestial .celestial-header__right .appearance-control legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Botão redondo com o emblema de Sol e Lua */
+body.preview-celestial .celestial-header__right .orbit-appearance-toggle {
+    display: block;
+    /* TAMANHO DO BOTÃO DE APARÊNCIA (aumente os dois valores iguais para crescer) */
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    cursor: pointer;
+}
+
+/* Imagem do botão no MODO ESCURO */
+body.preview-celestial.preview-dark
+    .celestial-header__right
+    .orbit-appearance-toggle {
+    background-image: url("../../../assets/themes/celestial/dark/Emblema_Celestial_de_Sol_e_Lua-modo-escuro-dark.png");
+}
+
+/* Imagem do botão no MODO CLARO */
+body.preview-celestial.preview-light
+    .celestial-header__right
+    .orbit-appearance-toggle {
+    background-image: url("../../../assets/themes/celestial/light/Emblema_Celestial_de_Sol_e_Lua-modo-claro-light.png");
+}
+
+/* Menu Claro / Escuro / Auto (fica escondido até clicar no emblema) */
+body.preview-celestial .celestial-header__right .appearance-toggle {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    left: auto;
+    z-index: 100;
+    width: max-content;
+    padding: 8px;
+    border: 1px solid rgba(220, 189, 137, 0.5);
+    border-radius: 12px;
+    background: #101a35;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Abre o menu ao clicar no emblema Sol e Lua */
+body.preview-celestial
+    .celestial-header__right
+    .appearance-control.is-open
+    .appearance-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.preview-celestial.preview-light
+    .celestial-header__right
+    .appearance-toggle {
+    background: #fffaf0;
+    color: #1c254b;
+}
+
+/* =========================================================
+   2. LADO DIREITO — BOTÃO DE TEMAS (NO LUGAR DA ROSA DOS VENTOS)
+   ========================================================= */
+body.preview-celestial .celestial-header__right .theme-switcher {
+    position: relative;
+    inset: auto;
+    display: block;
+    /* TAMANHO DO BOTÃO DA ROSA DOS VENTOS (aumente os dois valores iguais para crescer) */
+    width: 56px;
+    height: 56px;
+    /* AQUI MOVE O BOTÃO E O MENU JUNTOS:
+       1º número (120px) = ESQUERDA / DIREITA (maior para direita | menor para esquerda)
+       2º número (0px)   = CIMA / BAIXO (negativo sobe | positivo desce) */
+    translate: 120px 0px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    flex-shrink: 0;
+}
+
+/* Esconde visualmente o texto "Tema" */
+body.preview-celestial .celestial-header__right .theme-switcher > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Imagem da Rosa dos Ventos ocupando o botão inteiro */
+body.preview-celestial .celestial-theme-face {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+body.preview-celestial .celestial-theme-face > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Menu <select> invisível por cima da Rosa dos Ventos para abrir a lista ao clicar */
+body.preview-celestial .celestial-header__right .theme-switcher #theme-select {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* =========================================================
+   CELESTIAL BALANCE - AJUSTE APENAS PARA TELAS HORIZONTAIS BAIXAS
+   Não altera telas altas (> 820px), lista de tarefas ou outros temas.
+   ========================================================= */
+@media (min-width: 1200px) and (orientation: landscape) and (max-height: 820px) {
+    /* Mantém Nova Tarefa maior em cima e o Guia das Energias compacto embaixo. */
+    body.preview-celestial:is(.preview-dark, .preview-light) .layout-left {
+        height: calc(100svh - 105px);
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 12px;
+    }
+
+    /* Nova Tarefa ocupa todo o espaço superior e rola por dentro se a tela for bem baixa. */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .task-card {
+        height: 100%;
+        max-height: 100%;
+        gap: 8px;
+        padding: 12px 15px;
+        overflow-y: auto;
+    }
+
+    /* Impede "Nova Tarefa" de quebrar em 2 linhas perto de 1200px */
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .heading-celestial {
+        font-size: clamp(1.3rem, 1.55vw, 1.65rem);
+        white-space: nowrap;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .task-card-header__icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    /* Distribui os campos dentro da nova altura maior do formulário */
+    body.preview-celestial:is(.preview-dark, .preview-light) #task-form {
+        flex: 1;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light) #task-title,
+    body.preview-celestial:is(.preview-dark, .preview-light) #task-priority,
+    body.preview-celestial:is(.preview-dark, .preview-light) #task-due-date {
+        height: 30px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        #task-description {
+        height: 44px;
+        min-height: 36px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        #form-message:empty {
+        display: none;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .energy-label {
+        height: 38px;
+        font-size: 12.5px;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .layout-left
+        .task-card
+        .add-task-button {
+        height: 40px;
+        min-height: 40px;
+        margin-top: 4px;
+        font-size: 13.5px;
+    }
+
+    /* Mantém o Guia das Energias compacto e proporcional ao conteúdo */
+    body.preview-celestial:is(.preview-dark, .preview-light) .energy-guide {
+        height: auto;
+        transform: none;
+        padding: 8px 12px;
+        gap: 4px;
+        overflow-y: auto;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__item {
+        grid-template-columns: 46px minmax(0, 1fr);
+        margin-bottom: 0;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__icon {
+        width: 38px;
+        height: 38px;
+        margin: -4px 0;
+    }
+
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__item
+        p,
+    body.preview-celestial:is(.preview-dark, .preview-light)
+        .energy-guide__priorities
+        p {
+        font-size: 10px;
+        line-height: 1.15;
+    }
+}
+
+/* =========================================================
+   CELESTIAL BALANCE - FASES DA LUA NA EDIÇÃO DE TAREFA
+   ========================================================= */
+
+body:not(.preview-celestial) .celestial-flying-moon {
+    display: none !important;
+}
+
+.celestial-flying-moon {
+    position: fixed;
+    z-index: 9999;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    overflow: hidden;
+    pointer-events: none;
+    background: #0d1638;
+    box-shadow:
+        0 0 14px rgba(173, 198, 255, 0.8),
+        0 0 24px rgba(255, 224, 150, 0.35);
+}
+
+.celestial-flying-moon__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.24);
+}
+
+/* Sombra circular que desliza sobre a Lua simulando todas as fases. */
+.celestial-flying-moon__shadow {
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(9, 15, 38, 0.94) 68%,
+        rgba(9, 15, 38, 0.55) 86%,
+        transparent 100%
+    );
+    animation: celestialMoonPhases 1.8s linear infinite;
+}
+
+/* Flutuação suave enquanto aguarda salvar a edição. */
+.celestial-flying-moon.is-parked {
+    animation: celestialMoonHover 2s ease-in-out infinite;
+}
+
+/* Brilho e desaparecimento ao salvar. */
+.celestial-flying-moon.is-vanishing {
+    animation: celestialMoonVanish 380ms ease-out forwards;
+}
+
+@keyframes celestialMoonPhases {
+    0% {
+        transform: translateX(0%);
+    }
+
+    25% {
+        transform: translateX(55%);
+    }
+
+    50% {
+        transform: translateX(115%);
+    }
+
+    50.01% {
+        transform: translateX(-115%);
+    }
+
+    75% {
+        transform: translateX(-55%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes celestialMoonHover {
+    0%,
+    100% {
+        transform: scale(0.82) translateY(0px);
+    }
+
+    50% {
+        transform: scale(0.87) translateY(-5px);
+    }
+}
+
+@keyframes celestialMoonVanish {
+    0% {
+        opacity: 1;
+        transform: scale(0.88);
+        filter: brightness(1.5);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.12);
+        filter: brightness(2.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .celestial-flying-moon.is-parked,
+    .celestial-flying-moon__shadow {
+        animation: none;
+    }
+
+    .celestial-flying-moon__shadow {
+        opacity: 0;
+    }
+}

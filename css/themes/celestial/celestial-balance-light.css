@@ -1,0 +1,245 @@
+/* =========================
+   CELESTIAL BALANCE - MODO CLARO
+   ========================= */
+
+/* Imagem de fundo da página e seu posicionamento. */
+body.preview-celestial.preview-light {
+    --scene: url("../../../assets/themes/celestial/light/celestial-light-background-mountain-lake-sunrise.png");
+    background-image: var(--scene);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Fundo dos painéis, preservando a estrutura definida no estilo compartilhado. */
+body.preview-celestial.preview-light .task-card,
+body.preview-celestial.preview-light .energy-guide,
+body.preview-celestial.preview-light .layout-right > section {
+    background: linear-gradient(
+        155deg,
+        rgba(255, 253, 249, 0.95),
+        rgba(250, 246, 255, 0.92)
+    );
+}
+
+/* Fundo do formulário em telas grandes e na posição horizontal. */
+@media (min-width: 1200px) and (orientation: landscape) {
+    body.preview-celestial.preview-light .layout-left .task-card {
+        background: linear-gradient(
+            155deg,
+            rgba(255, 253, 249, 0.95),
+            rgba(250, 246, 255, 0.92)
+        );
+    }
+}
+
+/* =========================================================
+   CELESTIAL BALANCE - CORES DE FONTE E CONTRASTE (MODO CLARO)
+   ========================================================= */
+
+/* 1. Variáveis gerais de texto da página */
+body.preview-celestial.preview-light {
+    color-scheme: light;
+    --text: #1c254b;
+    --muted: #596481;
+    color: var(--text);
+}
+
+/* 2. Cabeçalho do topo (título, subtítulo e frase central) */
+body.preview-celestial.preview-light .celestial-header--editorial {
+    color: #1c254b;
+}
+
+body.preview-celestial.preview-light
+    .celestial-header--editorial
+    .celestial-header__titles
+    p {
+    color: #4c547b;
+}
+
+/* 3. Formulário (Nova Tarefa, rótulos e campos) */
+body.preview-celestial.preview-light .task-card-header h2,
+body.preview-celestial.preview-light .layout-left .task-card-header h2 {
+    color: #1c254b;
+}
+
+body.preview-celestial.preview-light .form-field label,
+body.preview-celestial.preview-light .energy-toggle legend {
+    color: #2f3b66;
+}
+
+body.preview-celestial.preview-light #task-description {
+    background: #ffffff;
+    border-color: #d9bc91;
+}
+
+body.preview-celestial.preview-light .form-field input,
+body.preview-celestial.preview-light .form-field select,
+body.preview-celestial.preview-light .form-field-textarea {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: #d9bc91;
+    color: #1c254b;
+}
+
+body.preview-celestial.preview-light .layout-left .energy-label {
+    background: rgba(244, 239, 252, 0.95);
+    border-color: #cfc3ea;
+    color: #2c355d;
+}
+
+/* 4. Guia das Energias */
+body.preview-celestial.preview-light .energy-guide h2,
+body.preview-celestial.preview-light .energy-guide__item h3,
+body.preview-celestial.preview-light .energy-guide__priorities h3 {
+    color: #1c254b;
+}
+
+body.preview-celestial.preview-light .energy-guide__item p,
+body.preview-celestial.preview-light .energy-guide__priorities p {
+    color: #4a5578;
+}
+
+/* 5. Coluna direita (Minhas Tarefas, pesquisa, filtros e lista) */
+body.preview-celestial.preview-light .task-list-header h2,
+body.preview-celestial.preview-light .layout-right > section h2 {
+    color: #1c254b;
+}
+
+body.preview-celestial.preview-light .task-search-toggle,
+body.preview-celestial.preview-light .task-search-container label {
+    color: #36416b;
+}
+
+/* Escurece o contador e a lixeira para dar boa leitura no modo claro. */
+body.preview-celestial.preview-light .task-list-count {
+    color: #4a5578;
+}
+
+body.preview-celestial.preview-light .delete-all-tasks {
+    color: #9a6d20;
+}
+
+body.preview-celestial.preview-light .delete-all-tasks:hover {
+    color: #c9434f;
+}
+
+body.preview-celestial.preview-light #task-search-input {
+    background: #ffffff;
+    border-color: #d9bc91;
+    color: #1c254b;
+}
+
+body.preview-celestial.preview-light .task-filters button {
+    background: #efeaf8;
+    color: #2f3a64;
+}
+
+body.preview-celestial.preview-light .celestial-task__title {
+    color: #1c254b;
+}
+
+body.preview-celestial.preview-light .celestial-task__date,
+body.preview-celestial.preview-light .celestial-task__actions button,
+body.preview-celestial.preview-light .celestial-task__complete {
+    color: #4f5b82;
+}
+
+body.preview-celestial.preview-light .celestial-task__status {
+    color: #9a6214;
+}
+
+/* 6. Resumo do Ciclo no modo claro (título, números, anel e frase) */
+body.preview-celestial.preview-light .celestial-cycle-card__title {
+    color: #283566;
+}
+
+body.preview-celestial.preview-light .celestial-cycle-card__header-icon rect {
+    fill: #b49a74;
+}
+
+body.preview-celestial.preview-light .celestial-cycle-card__header-icon path {
+    stroke: #8e734c;
+}
+
+body.preview-celestial.preview-light .cycle-summary__metric {
+    border-right-color: rgba(180, 165, 200, 0.35);
+}
+
+body.preview-celestial.preview-light
+    .cycle-summary__metric--pending
+    .cycle-summary__icon
+    path {
+    stroke: #fffdf9;
+}
+
+body.preview-celestial.preview-light .cycle-summary__metric strong,
+body.preview-celestial.preview-light .cycle-summary__ring strong {
+    color: #283566;
+}
+
+body.preview-celestial.preview-light .cycle-summary__metric span {
+    color: #556184;
+}
+
+body.preview-celestial.preview-light .cycle-summary__ring-label {
+    color: #283566;
+}
+
+body.preview-celestial.preview-light .cycle-summary__ring {
+    background:
+        radial-gradient(closest-side, #fffdf9 76%, transparent 79%),
+        conic-gradient(
+            #8d8bff 0%,
+            #6ba8ff calc(var(--progress) * 0.65),
+            #f8be68 var(--progress),
+            rgba(232, 223, 212, 0.72) var(--progress)
+        );
+}
+
+body.preview-celestial.preview-light .celestial-cycle-card__quote {
+    border-color: rgba(220, 190, 145, 0.55);
+    background: rgba(255, 252, 245, 0.78);
+}
+
+body.preview-celestial.preview-light .celestial-cycle-card__quote p {
+    color: #2e3c72;
+}
+
+body.preview-celestial.preview-light .celestial-cycle-card__ornament {
+    fill: #e8be72;
+}
+
+/* Destaque do botão Sol e Lua no modo claro */
+body.preview-celestial.preview-light
+    .celestial-header__right
+    .orbit-appearance-toggle {
+    background-color: rgba(4, 68, 128, 0.85);
+    background-size: 80%;
+    border: 1px solid rgba(226, 197, 152, 0.55);
+    box-shadow: 0 6px 18px rgba(28, 37, 75, 0.16);
+    filter: drop-shadow(0 2px 6px rgba(7, 46, 216, 0.45)) contrast(1.18)
+        saturate(1.25);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+body.preview-celestial.preview-light
+    .celestial-header__right
+    .orbit-appearance-toggle:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 22px rgba(28, 37, 75, 0.24);
+    filter: drop-shadow(0 3px 10px rgba(6, 43, 206, 0.6)) contrast(1.22)
+        saturate(1.35) brightness(1.05);
+}
+
+/* Linha divisória entre tarefas no modo claro */
+body.preview-celestial.preview-light #tasks-list > .task-card {
+    border-bottom-color: rgba(28, 37, 75, 0.16);
+}
+
+body.preview-celestial.preview-light #tasks-list > .task-card:last-child {
+    border-bottom-color: transparent;
+}

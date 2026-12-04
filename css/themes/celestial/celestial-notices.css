@@ -1,0 +1,309 @@
+/* =========================================
+   CELESTIAL BALANCE - BASTONETES E AURAS
+   ========================================= */
+
+/* A camada não altera o Grid nem os fundos originais. */
+body.preview-celestial .layout-center {
+    position: relative;
+}
+
+.celestial-notices-scene {
+    display: none;
+}
+
+body.preview-celestial .celestial-notices-scene {
+    --sun-glow: 0;
+    --moon-glow: 0;
+
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: block;
+    pointer-events: none;
+}
+
+/* Iluminação independente dos dois astros. */
+body.preview-celestial .celestial-notices-aura {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+body.preview-celestial .celestial-notices-aura::before,
+body.preview-celestial .celestial-notices-aura::after {
+    content: "";
+    position: absolute;
+    width: 34%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    transition: opacity 900ms ease-in-out;
+}
+
+body.preview-celestial .celestial-notices-aura::before {
+    left: 17%;
+    top: 19%;
+    opacity: var(--sun-glow);
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 205, 91, 0.62) 0%,
+        rgba(255, 174, 49, 0.3) 38%,
+        transparent 72%
+    );
+}
+
+body.preview-celestial .celestial-notices-aura::after {
+    right: 17%;
+    top: 19%;
+    opacity: var(--moon-glow);
+
+    background: radial-gradient(
+        circle,
+        rgba(134, 158, 255, 0.65) 0%,
+        rgba(127, 94, 231, 0.26) 40%,
+        transparent 72%
+    );
+}
+
+/* Lista de avisos sobre o cenário. */
+body.preview-celestial .celestial-task-notices {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    pointer-events: none;
+}
+
+/* Bastonete: usa Grid para medir 35% do próprio bastonete (não da tela). */
+body.preview-celestial .celestial-notice {
+    position: absolute;
+    width: clamp(195px, 29%, 265px);
+    aspect-ratio: 2.85 / 1;
+
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 6px;
+
+    padding: 8px 18px 8px 0;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    pointer-events: auto;
+
+    animation: celestial-float 5s ease-in-out infinite;
+}
+
+/* Espaço vazio sobre o medalhão redondo do Sol ou da Lua à esquerda. */
+body.preview-celestial .celestial-notice::before {
+    content: "";
+}
+
+/* O Sol aparece somente nos bastonetes solares. */
+body.preview-celestial .celestial-notice[data-energy="solar"] {
+    background-image: url("../../../assets/themes/celestial/light/Estandarte Celestial Dourado Ornado-Card-flutuante-tarefa-Sol.png");
+
+    --notice-text: #4b3112;
+    --notice-muted: #6f4f26;
+    --notice-focus: #c68b28;
+}
+
+/* A Lua aparece somente nos bastonetes lunares (fundo claro com texto azul-escuro). */
+body.preview-celestial .celestial-notice[data-energy="lunar"] {
+    background-image: url("../../../assets/themes/celestial/dark/Estandarte Celestial Prateado Ornado-Card-flutuante-tarefa-Lua.png");
+
+    --notice-text: #222b58;
+    --notice-muted: #495484;
+    --notice-focus: #6e86ff;
+}
+
+/* Lado Solar: três posições reservadas. */
+body.preview-celestial .celestial-notice[data-energy="solar"][data-slot="1"] {
+    left: 2%;
+    top: 16%;
+}
+
+body.preview-celestial .celestial-notice[data-energy="solar"][data-slot="2"] {
+    left: 1%;
+    top: 45%;
+    animation-delay: -1.2s;
+}
+
+body.preview-celestial .celestial-notice[data-energy="solar"][data-slot="3"] {
+    left: 4%;
+    top: 74%;
+    animation-delay: -2.4s;
+}
+
+/* Lado Lunar: três posições reservadas. */
+body.preview-celestial .celestial-notice[data-energy="lunar"][data-slot="1"] {
+    right: 2%;
+    top: 16%;
+    animation-delay: -0.8s;
+}
+
+body.preview-celestial .celestial-notice[data-energy="lunar"][data-slot="2"] {
+    right: 1%;
+    top: 45%;
+    animation-delay: -1.8s;
+}
+
+body.preview-celestial .celestial-notice[data-energy="lunar"][data-slot="3"] {
+    right: 4%;
+    top: 74%;
+    animation-delay: -3s;
+}
+
+body.preview-celestial .celestial-notice__content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    color: var(--notice-text);
+}
+
+body.preview-celestial .celestial-notice__title {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    font-size: clamp(10px, 0.8vw, 12px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+body.preview-celestial .celestial-notice__details {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+
+    color: var(--notice-muted);
+    font-size: clamp(9px, 0.65vw, 10.5px);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.preview-celestial .celestial-notice__priority {
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #edbf63;
+}
+
+body.preview-celestial
+    .celestial-notice[data-priority="high"]
+    .celestial-notice__priority {
+    background: #e75064;
+}
+
+body.preview-celestial
+    .celestial-notice[data-priority="low"]
+    .celestial-notice__priority {
+    background: #638bfa;
+}
+
+body.preview-celestial .celestial-notice__checkbox {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    margin: 0 0 0 3px;
+
+    cursor: pointer;
+    accent-color: var(--notice-focus);
+}
+
+/* Movimento vertical discreto. */
+@keyframes celestial-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Não movimenta o controle sob o mouse ou teclado. */
+body.preview-celestial .celestial-notice:hover,
+body.preview-celestial .celestial-notice:focus-within {
+    animation-play-state: paused;
+}
+
+body.preview-celestial .celestial-notice:focus-within {
+    outline: 2px solid var(--notice-focus);
+    outline-offset: 3px;
+    border-radius: 999px;
+}
+
+/* Distribuição responsiva fora do cenário sobreposto. */
+@media (max-width: 1199px) {
+    body.preview-celestial .celestial-notices-scene {
+        position: relative;
+        inset: auto;
+        width: 100%;
+    }
+
+    body.preview-celestial .celestial-notices-aura {
+        display: none;
+    }
+
+    body.preview-celestial .celestial-task-notices {
+        position: relative;
+        inset: auto;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+
+        padding: 12px;
+    }
+
+    body.preview-celestial .celestial-task-notices:empty {
+        display: none;
+    }
+
+    body.preview-celestial .celestial-notice {
+        position: static;
+        width: 100%;
+        max-width: 265px;
+        min-height: 62px;
+        padding: 8px 18px 8px 0;
+        aspect-ratio: 2.85 / 1;
+    }
+}
+
+@media (max-width: 600px) {
+    body.preview-celestial .celestial-task-notices {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+    }
+}
+
+/* Acessibilidade: remove o movimento contínuo. */
+@media (prefers-reduced-motion: reduce) {
+    body.preview-celestial .celestial-notice {
+        animation: none;
+    }
+
+    body.preview-celestial .celestial-notices-aura::before,
+    body.preview-celestial .celestial-notices-aura::after {
+        transition: none;
+    }
+}
