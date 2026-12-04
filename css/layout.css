@@ -1,0 +1,103 @@
+/* LAYOUT - estrutura geral e responsividade compartilhada */
+
+/* =========================
+   ORGANIZAÇÃO DA PÁGINA - uma coluna como ponto de partida
+   ========================= */
+.app-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 21px;
+    align-items: start;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* =========================
+   COLUNA ESQUERDA - formulário e conteúdos de apoio
+   ========================= */
+.layout-left {
+    width: 100%;
+    min-width: 0;
+    max-width: 680px;
+    margin-inline: auto;
+}
+
+/* =========================
+   COLUNA CENTRAL - cenário do tema escolhido
+   ========================= */
+.layout-center {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================
+   COLUNA DIREITA - lista de tarefas e progresso
+   ========================= */
+.layout-right {
+    width: 100%;
+    min-width: 0;
+    max-width: 680px;
+    margin-inline: auto;
+    display: grid;
+    gap: 21px;
+}
+
+/* =========================
+   TELAS MENORES - oculta a coluna central quando ela está vazia
+   ========================= */
+@media (max-width: 1199px) {
+    .layout-center:empty {
+        display: none;
+    }
+}
+/* =========================
+   TELAS HORIZONTAIS MÉDIAS - organização em duas colunas
+   ========================= */
+@media (min-width: 960px) and (orientation: landscape) {
+    .app-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .layout-left {
+        max-width: none;
+        margin-inline: 0;
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .layout-right {
+        max-width: none;
+        margin-inline: 0;
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* Posiciona o cenário abaixo das duas colunas laterais, ocupando toda a largura. */
+    .layout-center {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+/* =========================
+   TELAS HORIZONTAIS GRANDES - organização em três colunas
+   ========================= */
+@media (min-width: 1200px) and (orientation: landscape) {
+    /* Limita a largura das colunas laterais e reserva o espaço restante ao cenário central. */
+    .app-layout {
+        grid-template-columns:
+            minmax(0, 342px)
+            minmax(0, 1fr)
+            minmax(0, 398px);
+        gap: 4px;
+    }
+
+    .layout-center {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .layout-right {
+        grid-column: 3;
+        grid-row: 1;
+    }
+}

@@ -1,0 +1,50 @@
+/* =========================================
+   BASE - ESTILOS GLOBAIS
+========================================= */
+
+/* =========================
+   DIMENSÕES DOS ELEMENTOS - inclui borda e preenchimento na largura
+   ========================= */
+* {
+    box-sizing: border-box;
+}
+
+/* =========================
+   PÁGINA - fonte, cores e fundo compartilhados
+   ========================= */
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background-color: var(--page-bg);
+    background-image: var(--scene);
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+/* =========================
+   CABEÇALHO - título e apresentação do projeto
+   ========================= */
+body > header {
+    text-align: center;
+}
+
+/* Remove o espaço acima do título e mantém uma pequena separação abaixo dele. */
+body > header h1 {
+    margin: 0 0 6px;
+}
+
+/* Remove as margens dos textos de apresentação e aplica a cor secundária do tema. */
+body > header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* =========================
+   CONTEÚDO PRINCIPAL - espaçamento em relação às bordas
+   ========================= */
+main {
+    padding: 18px 14px 45px;
+}
