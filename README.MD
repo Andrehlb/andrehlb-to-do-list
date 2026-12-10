@@ -68,6 +68,17 @@ Os diagramas e as anotações registram o raciocínio usado durante a construç�
 
 [Visualizar Fase 2](https://andrehlb.github.io/andrehlb-to-do-list/docs/fase2.html)
 
+**Fase 3 - Construção do tema Celestial Balance (em desenvolvimento)**
+
+- Recuperação e organização dos estilos CSS.
+- Construção da estrutura HTML.
+- Implementação do cabeçalho e dos seletores de aparência e temas.
+- Registro das decisões técnicas, testes e aprendizados.
+
+[Visualizar Fase 3](https://andrehlb.github.io/andrehlb-to-do-list/docs/fase3.html)
+
+[Experimentar o Celestial Balance](https://andrehlb.github.io/andrehlb-to-do-list/pages/celestial-balance.html)
+
 ## Estado do desenvolvimento
 
 A aplicação está sendo construída progressivamente. As imagens mostram os modelos e as referências visuais; não representam, necessariamente, funcionalidades concluídas.
