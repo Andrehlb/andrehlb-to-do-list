@@ -1822,7 +1822,7 @@ body.preview-celestial .celestial-header__right .appearance-control legend {
 }
 
 /* Botão redondo com o emblema de Sol e Lua */
-body.preview-celestial .celestial-header__right .orbit-appearance-toggle {
+body.preview-celestial .celestial-header__right .celestial-appearance-toggle {
     display: block;
     /* TAMANHO DO BOTÃO DE APARÊNCIA (aumente os dois valores iguais para crescer) */
     width: 56px;
@@ -1841,14 +1841,14 @@ body.preview-celestial .celestial-header__right .orbit-appearance-toggle {
 /* Imagem do botão no MODO ESCURO */
 body.preview-celestial.preview-dark
     .celestial-header__right
-    .orbit-appearance-toggle {
+    .celestial-appearance-toggle {
     background-image: url("../../../assets/themes/celestial/dark/Emblema_Celestial_de_Sol_e_Lua-modo-escuro-dark.png");
 }
 
 /* Imagem do botão no MODO CLARO */
 body.preview-celestial.preview-light
     .celestial-header__right
-    .orbit-appearance-toggle {
+    .celestial-appearance-toggle {
     background-image: url("../../../assets/themes/celestial/light/Emblema_Celestial_de_Sol_e_Lua-modo-claro-light.png");
 }
 

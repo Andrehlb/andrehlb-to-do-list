@@ -44,6 +44,51 @@
 
             <div class="celestial-header__right">
 
+                <fieldset class="appearance-control">
+
+                    <legend>Aparência</legend>
+
+                    <button type="button" id="celestial-appearance-menu-button" class="celestial-appearance-toggle"
+                        aria-label="Escolher aparência" aria-expanded="false" aria-controls="appearance-options">
+                    </button>
+
+                    <div class="appearance-toggle" id="appearance-options">
+
+                        <label class="appearance-option">
+                            <input type="radio" name="appearance" value="light">
+                            <span>Claro</span>
+                        </label>
+
+                        <label class="appearance-option">
+                            <input type="radio" name="appearance" value="dark" checked>
+                            <span>Escuro</span>
+                        </label>
+
+                        <label class="appearance-option">
+                            <input type="radio" name="appearance" value="auto">
+                            <span>Auto</span>
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <nav class="theme-switcher" aria-label="Selecionar tema visual">
+
+                    <label for="theme-select">Tema</label>
+
+                    <div class="celestial-theme-face" aria-hidden="true">
+                        <img src="../assets/themes/celestial/dark/Rosa dos ventos dourada de oito pontas.png" alt="">
+                    </div>
+
+                    <select id="theme-select" name="theme">
+                        <option value="celestial-balance">Celestial Balance</option>
+                        <option value="sinking-island" disabled>Sinking Island</option>
+                        <option value="justice-order" disabled>Justice & Order</option>
+                    </select>
+
+                </nav>
+
                 <div class="celestial-header__ornaments" aria-hidden="true">
                     <img class="celestial-header__moons"
                         src="../assets/themes/celestial/dark/Sete luas alinhadas em transparência.png" alt="">
